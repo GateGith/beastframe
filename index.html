@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d12">
+<title>BEASTFRAME — Anime Fight Studio</title>
+
+<style>
+:root {
+  --bg:#0b0d12;
+  --panel:#151c26;
+  --line:#293443;
+  --text:#edf2f8;
+  --muted:#93a0b1;
+  --lime:#c8ff55;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 85% 0,#29351d,transparent 35%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 system-ui,sans-serif;
+}
+.wrap { max-width:1160px; margin:auto; padding:22px 18px 50px; }
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;
+}
+.brand { font-weight:950; letter-spacing:.15em; }
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.mark {
+  display:inline-grid;
+  place-items:center;
+  background:var(--lime);
+  color:#111;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  margin-right:9px;
+}
+.status {
+  color:var(--lime);
+  font-size:11px;
+  border:1px solid #43552c;
+  border-radius:30px;
+  padding:6px 10px;
+}
+.hero {
+  padding:42px 0 25px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:25px;
+  align-items:center;
+}
+.eyebrow,.step {
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:.2em;
+  font-weight:850;
+}
+.hero h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:.98;
+  letter-spacing:-.05em;
+  margin:12px 0;
+}
+.hero h1 span { color:var(--lime); }
+.hero p { color:var(--muted); max-width:590px; }
+.art {
+  height:165px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(135deg,#1c2932,#10151c);
+  display:grid;
+  place-items:center;
+  font-size:48px;
+}
+.art b {
+  font-size:13px;
+  color:var(--lime);
+  letter-spacing:.2em;
+  margin:0 18px;
+}
+.layout {
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:17px;
+  align-items:start;
+}
+.panel {
+  background:linear-gradient(145deg,#161e28,#10151c);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:19px;
+}
+.panel h2 { font-size:15px; margin:0 0 17px; }
+.field { margin-bottom:14px; }
+.field label {
+  display:block;
+  font-size:11px;
+  font-weight:750;
+  color:#bdc8d5;
+  margin-bottom:6px;
+}
+.field input,.field select,.field textarea {
+  width:100%;
+  background:#0c1219;
+  color:var(--text);
+  border:1px solid #303d4c;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--lime);
+  outline:none;
+}
+.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.upload {
+  background:#0c1219;
+  border:1px dashed #465363;
+  border-radius:10px;
+  padding:13px;
+  text-align:center;
+}
+.upload input { max-width:100%; font-size:11px; }
+.preview {
+  display:none;
+  width:100%;
+  max-height:140px;
+  object-fit:contain;
+  margin-top:9px;
+}
+.hint { font-size:10px; color:var(--muted); margin-top:5px; }
+.primary,.secondary {
+  border-radius:9px;
+  padding:10px 13px;
+  font-weight:850;
+  cursor:pointer;
+}
+.primary {
+  width:100%;
+  border:0;
+  background:var(--lime);
+  color:#111;
+  margin-top:3px;
+}
+.secondary {
+  background:#1b2530;
+  color:var(--text);
+  border:1px solid #3a4857;
+}
+.secondary:disabled { opacity:.4; cursor:not-allowed; }
+.outhead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.outhead h2 { margin:0; }
+.actions { display:flex; gap:7px; }
+.empty {
+  min-height:330px;
+  border:1px dashed #344150;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+}
+.empty strong {
+  display:block;
+  color:var(--text);
+  font-size:17px;
+  margin:8px;
+}
+.tag {
+  display:inline-block;
+  color:var(--lime);
+  border:1px solid #43552c;
+  border-radius:20px;
+  padding:3px 8px;
+  font-size:10px;
+  margin:0 4px 5px 0;
+}
+.scene {
+  display:grid;
+  grid-template-columns:37px 1fr;
+  gap:12px;
+  padding:14px 0;
+  border-top:1px solid var(--line);
+}
+.num {
+  height:32px;
+  width:32px;
+  border-radius:8px;
+  background:#27331e;
+  color:var(--lime);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+.scene h3 { font-size:13px; margin:0 0 5px; }
+.scene p { font-size:12px; color:#b3bfcd; margin:0; }
+.prompt {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#0b1016;
+  border:1px solid #283442;
+  border-radius:8px;
+  padding:10px;
+  margin-top:8px;
+  font-size:11px;
+  color:#d5dfeb;
+}
+.footer {
+  text-align:center;
+  color:#6e7c8d;
+  font-size:10px;
+  padding-top:23px;
+}
+.toast {
+  display:none;
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--lime);
+  color:#111;
+  padding:9px 14px;
+  border-radius:8px;
+  font-weight:800;
+}
+@media(max-width:780px) {
+  .wrap { padding:14px 12px 35px; }
+  .hero { grid-template-columns:1fr; padding:30px 0 18px; gap:10px; }
+  .art { height:110px; }
+  .layout { grid-template-columns:1fr; }
+  .panel { padding:15px; }
+  .outhead { align-items:flex-start; flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <span class="mark">B</span>BEASTFRAME
+    <small>ANIME FIGHT STUDIO</small>
+  </div>
+  <span class="status">● CREATOR MODE · MVP 01</span>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">FROM WILD MOMENTS TO LEGENDARY BATTLES</div>
+    <h1>MAKE THE WILD<br><span>GO ANIME.</span></h1>
+    <p>
+      Transform an animal matchup into a cinematic anime fight concept.
+      Build the battle, create a scene-by-scene storyboard, and generate
+      prompts for your video workflow.
+    </p>
+  </div>
+  <div class="art">🦁 <b>VS</b> 🐅</div>
+</section>
+
+<main class="layout">
+
+<section class="panel">
+  <h2><span class="step">01 / SETUP</span> Design your matchup</h2>
+
+  <div class="field">
+    <label for="clip">SOURCE CLIP (OPTIONAL)</label>
+    <div class="upload">
+      Choose an animal video
+      <input id="clip" type="file" accept="video/*">
+      <video id="preview" class="preview" controls></video>
+      <div class="hint">Local preview only. Nothing is uploaded.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="a">FIGHTER ONE</label>
+      <select id="a">
+        <option>Lion</option>
+        <option>Tiger</option>
+        <option>Wolf</option>
+        <option>Bear</option>
+        <option>Gorilla</option>
+        <option>Eagle</option>
+        <option>Snake</option>
+        <option>Fox</option>
+        <option>Cat</option>
+        <option>Dog</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="b">FIGHTER TWO</label>
+      <select id="b">
+        <option>Tiger</option>
+        <option>Lion</option>
+        <option>Wolf</option>
+        <option>Bear</option>
+        <option>Gorilla</option>
+        <option>Eagle</option>
+        <option>Snake</option>
+        <option>Fox</option>
+        <option>Cat</option>
+        <option>Dog</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="arena">BATTLE ARENA</label>
+      <select id="arena">
+        <option>Ancient forest</option>
+        <option>Volcanic wasteland</option>
+        <option>Snowy mountains</option>
+        <option>Abandoned city</option>
+        <option>Desert canyon</option>
+        <option>Moonlit jungle</option>
+        <option>Ocean cliffs</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tone">FIGHT TONE</label>
+      <select id="tone">
+        <option>Epic and cinematic</option>
+        <option>Dark and intense</option>
+        <option>Playful and energetic</option>
+        <option>Mythic and supernatural</option>
+        <option>Grounded and tactical</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="field">
+      <label for="length">VIDEO LENGTH</label>
+      <select id="length">
+        <option value="30">30 seconds</option>
+        <option value="45" selected>45 seconds</option>
+        <option value="60">60 seconds</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ratio">ASPECT RATIO</label>
+      <select id="ratio">
+        <option>9:16 vertical</option>
+        <option>16:9 horizontal</option>
+        <option>1:1 square</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="ending">ENDING</label>
+    <select id="ending">
+      <option value="cliffhanger">Cliffhanger</option>
+      <option value="a">Fighter one wins</option>
+      <option value="b">Fighter two wins</option>
+      <option value="draw">Mutual respect / draw</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="idea">SPECIAL IDEA (OPTIONAL)</label>
+    <textarea id="idea" rows="2"
+      placeholder="Example: the tiger uses a lightning-fast ambush..."></textarea>
+  </div>
+
+  <button class="primary" id="generate">
+    ⚡ GENERATE FIGHT STORYBOARD
+  </button>
+  <div class="hint">
+    Generates an editable storyboard and prompts in your browser.
+    No AI API is connected yet.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="outhead">
+    <h2><span class="step">02 / OUTPUT</span> Fight production board</h2>
+    <div class="actions">
+      <button class="secondary" id="copy" disabled>Copy prompts</button>
+      <button class="secondary" id="export" disabled>Export .txt</button>
+    </div>
+  </div>
+
+  <div id="output" class="empty">
+    <div>
+      <div style="font-size:34px">⚔️</div>
+      <strong>Your next viral fight starts here.</strong>
+      Select two fighters and generate a storyboard to see the battle unfold.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="footer">
+  BEASTFRAME MVP · Creator tools · No account or paid service required
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const el = id => document.getElementById(id);
+let exportText = "";
+
+function notify(message) {
+  const toast = el("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+}
+
+el("clip").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const video = el("preview");
+  if (video.dataset.url) URL.revokeObjectURL(video.dataset.url);
+
+  video.dataset.url = URL.createObjectURL(file);
+  video.src = video.dataset.url;
+  video.style.display = "block";
+});
+
+function generate() {
+  const a = el("a").value;
+  const b = el("b").value;
+  const arena = el("arena").value;
+  const tone = el("tone").value;
+  const length = Number(el("length").value);
+  const ratio = el("ratio").value;
+  const ending = el("ending").value;
+  const idea = el("idea").value.trim();
+
+  if (a === b) {
+    notify("Choose two different fighters.");
+    return;
+  }
+
+  let finish;
+
+  if (ending === "a") {
+    finish = a + " wins and stands victorious.";
+  } else if (ending === "b") {
+    finish = b + " wins and stands victorious.";
+  } else if (ending === "draw") {
+    finish = "Both fighters step back and acknowledge each other with mutual respect.";
+  } else {
+    finish = "The dust clears, but neither fighter is visible. A mysterious silhouette appears in the distance.";
+  }
+
+  const beats = [
+    ["THE OMEN",
+      a + " enters the " + arena.toLowerCase() +
+      ". The atmosphere shifts; wind moves through the environment.",
+      "Wide establishing shot, slow cinematic push-in."],
+
+    ["THE CHALLENGE",
+      b + " emerges from the shadows. The two fighters lock eyes as the silence becomes unbearable.",
+      "Alternating eye close-ups, low-angle composition."],
+
+    ["FIRST CONTACT",
+      a + " launches an explosive opening move. " +
+      b + " narrowly evades and counters, scattering debris.",
+      "Fast tracking shot, speed lines, dynamic camera whip."],
+
+    ["THE COUNTERATTACK",
+      b + " takes control with a rapid sequence of feints and a powerful counter. " +
+      a + " skids back but refuses to fall.",
+      "Three-beat action cut, motion blur, dynamic perspective."],
+
+    ["POWER REVEAL",
+      "Both fighters unleash their signature abilities. Opposing auras illuminate the arena as the final clash approaches.",
+      "Hero close-ups, energy build-up, dramatic wide shot."],
+
+    ["THE FINAL CLASH",
+      "The fighters charge from opposite sides. Their attacks collide in a blinding burst and a shockwave tears through the environment.",
+      "Extreme wide shot, freeze-frame impact, white flash."],
+
+    ["THE AFTERMATH",
+      finish,
+      "Slow-motion debris, emotional close-up, cinematic final reveal."],
+
+    ["FINAL IMAGE",
+      "A striking final image closes the sequence and leaves the audience wanting the next battle.",
+      "Hold a clean final frame for title editing; no generated text."]
+  ];
+
+  const count = length === 30 ? 5 : length === 45 ? 7 : 8;
+  const scenes = beats.slice(0, count);
+
+  let markup = `
+    <div>
+      ${[a + " VS " + b, arena, length + " SEC", ratio]
+        .map(x => '<span class="tag">' + x + '</span>').join("")}
+    </div>
+    <h2 style="font-size:22px;margin:8px 0 3px">
+      ${a} vs ${b}: ${tone}
+    </h2>
+    <p style="font-size:11px;color:var(--muted);margin:0 0 12px">
+      Storyboard · ${scenes.length} scenes · ${length} seconds
+    </p>
+  `;
+
+  let text = "BEASTFRAME — " + a + " VS " + b + "\n";
+  text += "Arena: " + arena + "\n";
+  text += "Tone: " + tone + "\n";
+  text += "Length: " + length + " seconds\n";
+  text += "Format: " + ratio + "\n\n";
+
+  scenes.forEach((scene, index) => {
+    const prompt =
+      "Cinematic Japanese anime action sequence, " +
+      tone.toLowerCase() + ". " +
+      scene[1] + " " + scene[2] +
+      " Maintain consistent character design and recognizable animal anatomy for " +
+      a + " and " + b +
+      ". Detailed hand-drawn anime aesthetic, expressive movement, dramatic lighting, coherent screen direction, readable action, " +
+      ratio +
+      " composition. No humans, captions, logos or watermarks." +
+      (idea ? " Creative direction: " + idea : "");
+
+    const safePrompt = prompt
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    markup += `
+      <article class="scene">
+        <div class="num">${String(index + 1).padStart(2, "0")}</div>
+        <div>
+          <h3>${scene[0]}</h3>
+          <p>${scene[1]}</p>
+          <div class="prompt">${safePrompt}</div>
+        </div>
+      </article>
+    `;
+
+    text += "SCENE " + (index + 1) + " — " + scene[0] + "\n";
+    text += scene[1] + "\nVIDEO PROMPT:\n";
+    text += prompt + "\n\n";
+  });
+
+  el("output").className = "";
+  el("output").innerHTML = markup;
+
+  exportText = text;
+  el("copy").disabled = false;
+  el("export").disabled = false;
+
+  notify("Storyboard generated.");
+}
+
+el("generate").addEventListener("click", generate);
+
+el("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(exportText);
+    notify("Prompts copied.");
+  } catch (error) {
+    notify("Clipboard permission unavailable.");
+  }
+});
+
+el("export").addEventListener("click", () => {
+  const url = URL.createObjectURL(
+    new Blob([exportText], {type:"text/plain;charset=utf-8"})
+  );
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "beastframe-storyboard.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
+  notify("Storyboard exported.");
+});
+</script>
+</body>
+</html>
